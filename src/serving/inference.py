@@ -6,14 +6,11 @@
 # and converting outputs back to human-readable values.
 
 import os
-import sys
 import pickle
 import numpy as np
 import pandas as pd
 
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-
-from utils.utils import denormalize
+from src.utils.utils import denormalize
 
 # --- File paths (relative to this file) ---
 MODEL_DIR      = os.path.join(os.path.dirname(os.path.abspath(__file__)), "model")

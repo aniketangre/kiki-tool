@@ -24,17 +24,11 @@ WORKDIR /app
 
 # -----------------------------------------------------------------------
 # Install dependencies first (separate layer for better Docker cache reuse).
-# If only source code changes, this layer is not rebuilt.
+# If only pyproject.toml changes, the source layer below is not rebuilt.
 # -----------------------------------------------------------------------
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-
-# -----------------------------------------------------------------------
-# Copy application source code.
-# The model artifacts (*.pkl, normalizer.csv) live inside src/serving/model/
-# and are included here.
-# -----------------------------------------------------------------------
+COPY pyproject.toml .
 COPY src/ ./src/
+RUN pip install --no-cache-dir .
 
 # Expose the port uvicorn will listen on
 EXPOSE 8000

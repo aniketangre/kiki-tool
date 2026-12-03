@@ -7,17 +7,14 @@
 #   3. Extra Trees    - ensemble with fully random splits (best performer)
 
 import os
-import sys
 import pickle
-
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from sklearn.tree import DecisionTreeRegressor
 from sklearn.ensemble import RandomForestRegressor, ExtraTreesRegressor
 
-from data.load_data import load_data
-from data.preprocess import preprocess
-from utils.utils import normalize, get_dataset_partitions
+from src.data.load_data import load_data
+from src.data.preprocess import preprocess
+from src.utils.utils import normalize, get_dataset_partitions
 
 
 def train_decision_tree(x_train, y_train, max_depth=500, random_state=10):

@@ -6,17 +6,14 @@
 #   - Accuracy for cell type prediction (classification via argmax)
 
 import os
-import sys
 import pickle
 import numpy as np
 
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-
 from sklearn.metrics import mean_absolute_error, accuracy_score
 
-from data.load_data import load_data
-from data.preprocess import preprocess
-from utils.utils import normalize, get_dataset_partitions, denormalize
+from src.data.load_data import load_data
+from src.data.preprocess import preprocess
+from src.utils.utils import normalize, get_dataset_partitions, denormalize
 
 
 def evaluate_model(model, x_test, y_test, x_normalizer, y_normalizer):

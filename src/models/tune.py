@@ -6,17 +6,14 @@
 # This takes longer than regular training but can improve model performance.
 
 import os
-import sys
 import pickle
-
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from sklearn.ensemble import ExtraTreesRegressor
 from sklearn.model_selection import GridSearchCV
 
-from data.load_data import load_data
-from data.preprocess import preprocess
-from utils.utils import normalize, get_dataset_partitions
+from src.data.load_data import load_data
+from src.data.preprocess import preprocess
+from src.utils.utils import normalize, get_dataset_partitions
 
 
 def tune_extra_trees(x_train, y_train):

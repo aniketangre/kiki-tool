@@ -3,15 +3,11 @@
 # selects columns, normalizes, and splits into train/test sets.
 
 import os
-import sys
 import pandas as pd
 
-# Allow imports from sibling folders (data, features, utils)
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-
-from data.load_data import load_data
-from features.build_features import get_columns
-from utils.utils import normalize, get_dataset_partitions
+from src.data.load_data import load_data
+from src.features.build_features import get_columns
+from src.utils.utils import normalize, get_dataset_partitions
 
 
 def preprocess(df, all_params=False):

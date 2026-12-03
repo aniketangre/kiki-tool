@@ -13,19 +13,14 @@
 #   http://127.0.0.1:8000/ui     — user-friendly input form (Gradio)
 
 import math
-import os
-import sys
 
 import gradio as gr
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field, model_validator
 
-# Allow imports from sibling folders (serving, utils)
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-
-from serving.inference import predict as run_predict, load_model, load_normalizer
-from utils.bounds import BOUNDS  # <-- single source of truth for all min/max/default values
-from utils.utils import material_props_to_stiffness_constants
+from src.serving.inference import predict as run_predict, load_model, load_normalizer
+from src.utils.bounds import BOUNDS
+from src.utils.utils import material_props_to_stiffness_constants
 
 
 # ---------------------------------------------------------------------------
