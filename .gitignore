@@ -34,5 +34,8 @@ scripts/
 .DS_Store
 Thumbs.db
 
+# GCP service account keys
+*.json
+
 # Claude Code
 .claude/settings.local.json
